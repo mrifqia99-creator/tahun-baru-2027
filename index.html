@@ -36,6 +36,8 @@
   #angka { font:bold 130px Georgia,serif; color:#ffd76a; text-shadow:0 0 30px #ffd76a88; }
   #hati { width:120px; height:120px; border-radius:50%; border:3px solid #ffd76a; background:none; font-size:48px; cursor:pointer; user-select:none; touch-action:none; }
   #isi { min-height:100vh; }
+  .buket { width:220px; max-width:70%; margin-bottom:16px; transform-origin:50% 100%; animation:ayun 4s ease-in-out infinite; }
+  @keyframes ayun { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
 </style>
 </head>
 <body>
@@ -68,6 +70,41 @@
 
 <section id="surat" class="adegan sembunyi">
   <h2>ada satu lagi dari aku 💌</h2>
+
+  <svg class="buket" viewBox="0 0 240 260" role="img" aria-label="Buket mawar dan tulip">
+    <defs>
+      <g id="mawar">
+        <circle r="25" fill="#c81e46"/>
+        <path d="M-17,3 C-15,22 17,22 18,-2 C17,-20 -13,-20 -12,-1 C-11,12 10,12 10,-1 C9,-10 -4,-10 -3,0 C-2,5 4,4 3,0"
+              fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <path id="tulip" d="M-19,-20 L-8,-8 L0,-25 L8,-8 L19,-20 C24,14 12,25 0,25 C-12,25 -24,14 -19,-20 Z"/>
+    </defs>
+
+    <!-- tangkai -->
+    <path d="M120,210 L62,58 M120,210 L120,55 M120,210 L178,58 M120,210 L78,108 M120,210 L162,108 M120,210 L120,115"
+          stroke="#4f8a4b" stroke-width="5" fill="none"/>
+    <!-- daun -->
+    <path d="M95,150 Q35,135 28,82 Q82,95 95,150 Z M145,150 Q205,135 212,82 Q158,95 145,150 Z" fill="#6aa85f"/>
+
+    <!-- tulip -->
+    <use href="#tulip" x="62" y="55" fill="#ff8fc0"/>
+    <use href="#tulip" x="178" y="55" fill="#ffc94d"/>
+    <use href="#tulip" x="120" y="115" fill="#c99bff"/>
+    <!-- mawar -->
+    <use href="#mawar" x="120" y="55"/>
+    <use href="#mawar" x="80" y="108"/>
+    <use href="#mawar" x="160" y="108"/>
+
+    <!-- kertas pembungkus -->
+    <path d="M46,128 Q120,178 194,128 L138,255 L102,255 Z" fill="#fbf1e1"/>
+    <path d="M46,128 L125,255 L102,255 Z" fill="#ecd9bd"/>
+    <!-- pita -->
+    <path d="M120,208 C85,185 85,232 120,208 C155,185 155,232 120,208 M120,208 L103,240 M120,208 L137,240"
+          fill="#ffd76a" stroke="#e0a82e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="120" cy="208" r="7" fill="#e0a82e"/>
+  </svg>
+
   <div class="kertas" id="isiSurat"></div>
   <button class="tombol lanjut">satu hal terakhir</button>
 </section>
@@ -241,11 +278,11 @@ document.addEventListener("click", e => {
 $("btnApi").onclick = () => { for (let i = 0; i < 6; i++) setTimeout(ledakan, i*250); };
 $("btnKonfeti").onclick = konfeti;
 $("btnRamal").onclick = () => $("pesan").textContent = acak([
-  "Tahun ini kamu akan menemukan hobi baru! 🎨",
-  "Projek pertamamu akan jadi awal yang hebat 💻",
-  "Akan ada kabar baik yang tidak kamu duga 💌",
-  "Tabunganmu akan makin gemuk 💰",
-  "Kamu akan bertemu teman-teman seru 🤝"
+  "Kejutan manis sedang menantimu di tahun baru ini! 🙀🎁",
+  "Perjalanan impian yang sudah lama kamu nantikan akhirnya akan terwujud ☺️✈️",
+  "Akan ada kabar baik yang tidak kamu duga 🤔💌",
+  "Tabunganmu akan makin gemuk 🤑💰",
+  "Kamu akan bertemu teman-teman seru 😍🤝"
 ]);
 /* ===== Harapan (tersimpan di browser) ===== */
 let harapan = [];
